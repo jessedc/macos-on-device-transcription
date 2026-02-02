@@ -25,9 +25,24 @@ Multiple files can be transcribed in one invocation:
 uv run transcribe.py file1.m4a file2.m4a
 ```
 
+## Saving Output
+
+The transcript is printed to stdout and a progress spinner is shown on stderr. To save the transcript to a file while watching progress in the terminal:
+
+```bash
+uv run transcribe.py recording.m4a > transcript.txt
+```
+
+To capture both separately:
+
+```bash
+uv run transcribe.py recording.m4a > transcript.txt 2> progress.log
+```
+
 ## Example Output
 
 ```
+✓ Transcribed recording.m4a in 2:04
 [0:00] Welcome to the podcast.
 [0:03] Today we're going to talk about on-device machine learning.
 [1:12] Let's start with the basics.
