@@ -17,7 +17,6 @@ def transcribe_with_progress(file):
             result = mlx_whisper.transcribe(
                 file,
                 path_or_hf_repo="mlx-community/whisper-large-v3-mlx",
-                language="en",
                 condition_on_previous_text=False,
             )
         except Exception as e:

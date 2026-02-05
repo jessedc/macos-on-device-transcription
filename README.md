@@ -1,6 +1,18 @@
 # On-Device Transcription
 
-Transcribe `.m4a` audio files locally on macOS Apple Silicon using [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) and the `whisper-large-v3-mlx` model.
+A very simple script to transcribe `.m4a` audio files locally on macOS Apple Silicon using [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) and the `whisper-large-v3-mlx` model.
+
+## Example Output
+
+Output contains the time associated with each segment to aid in further summarization by LLMs.
+
+
+```
+✓ Transcribed recording.m4a in 2:04
+[0:00] Welcome to the podcast.
+[0:03] Today we're going to talk about on-device machine learning.
+[1:12] Let's start with the basics.
+```
 
 ## Prerequisites
 
@@ -9,7 +21,7 @@ Transcribe `.m4a` audio files locally on macOS Apple Silicon using [mlx-whisper]
   ```bash
   brew install ffmpeg
   ```
-- [uv](https://docs.astral.sh/uv/)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Usage
 
@@ -37,13 +49,4 @@ To capture both separately:
 
 ```bash
 uv run transcribe.py recording.m4a > transcript.txt 2> progress.log
-```
-
-## Example Output
-
-```
-✓ Transcribed recording.m4a in 2:04
-[0:00] Welcome to the podcast.
-[0:03] Today we're going to talk about on-device machine learning.
-[1:12] Let's start with the basics.
 ```
